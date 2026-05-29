@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorteo de Rifas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── PANTALLA 1: CONFIGURACIÓN ─── -->
+  <div id="screen-config" class="screen active">
+    <div class="stars"></div>
+    <div class="config-container">
+      <div class="logo">
+        <span class="logo-icon">🎰</span>
+        <h1 class="logo-title">SORTEO DE RIFAS</h1>
+        <p class="logo-sub">Configure los parámetros del sorteo</p>
+      </div>
+
+      <div class="config-card">
+        <div class="config-field">
+          <label for="inp-premios">Cantidad de Premios</label>
+          <div class="input-wrap">
+            <span class="input-icon">🏆</span>
+            <input type="number" id="inp-premios" min="1" max="100" placeholder="Ej. 3" />
+          </div>
+          <small>Cuántos premios se sortearán en total</small>
+        </div>
+
+        <div class="config-field">
+          <label for="inp-rifas">Cantidad de Rifas</label>
+          <div class="input-wrap">
+            <span class="input-icon">🎟️</span>
+            <input type="number" id="inp-rifas" min="1" max="9999" placeholder="Ej. 100" />
+          </div>
+          <small>Número total de rifas participantes</small>
+        </div>
+
+        <div class="config-field">
+          <label for="inp-numeros">Números por Rifa</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔢</span>
+            <input type="number" id="inp-numeros" min="1" max="9999" placeholder="Ej. 100" />
+          </div>
+          <small>Cuántos números contiene cada rifa</small>
+        </div>
+
+        <div id="config-error" class="config-error hidden">
+          Por favor complete todos los campos con valores mayores a 0.
+        </div>
+
+        <button id="btn-comenzar" class="btn-primary btn-large">
+          🎰 Comenzar Sorteo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PANTALLA 2: SORTEO ─── -->
+  <div id="screen-sorteo" class="screen">
+    <div class="stars"></div>
+
+    <div class="sorteo-layout">
+
+      <!-- Header -->
+      <header class="sorteo-header">
+        <div class="premio-badge">
+          <span class="premio-label">PREMIO</span>
+          <span id="premio-num" class="premio-num">1</span>
+          <span class="premio-de">de</span>
+          <span id="premio-total" class="premio-total">3</span>
+        </div>
+        <div class="progress-wrap">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </header>
+
+      <!-- Área central: slot machine -->
+      <main class="sorteo-main">
+
+        <div class="slot-machine">
+          <!-- Tambor superior: RIFA -->
+          <div class="reel-section">
+            <div class="reel-label">RIFA</div>
+            <div class="reel-outer">
+              <div class="reel-shadow top"></div>
+              <div class="reel-window" id="reel-rifa-window">
+                <div class="reel-strip" id="reel-rifa-strip">
+                  <div class="reel-item placeholder">---</div>
+                </div>
+              </div>
+              <div class="reel-shadow bottom"></div>
+            </div>
+          </div>
+
+          <div class="reel-divider">
+            <div class="divider-line"></div>
+            <div class="divider-dot"></div>
+            <div class="divider-line"></div>
+          </div>
+
+          <!-- Tambor inferior: NÚMERO -->
+          <div class="reel-section">
+            <div class="reel-label">NÚMERO</div>
+            <div class="reel-outer">
+              <div class="reel-shadow top"></div>
+              <div class="reel-window" id="reel-numero-window">
+                <div class="reel-strip" id="reel-numero-strip">
+                  <div class="reel-item placeholder">---</div>
+                </div>
+              </div>
+              <div class="reel-shadow bottom"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resultado final (visible solo cuando done) -->
+        <div id="resultado-panel" class="resultado-panel hidden">
+          <div class="resultado-item">
+            <span class="resultado-key">Rifa</span>
+            <span id="resultado-rifa" class="resultado-val">—</span>
+          </div>
+          <div class="resultado-sep">·</div>
+          <div class="resultado-item">
+            <span class="resultado-key">Número</span>
+            <span id="resultado-numero" class="resultado-val">—</span>
+          </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="action-area">
+          <button id="btn-accion" class="btn-primary btn-xlarge">
+            🎰 Iniciar Sorteo
+          </button>
+
+          <div id="btn-resultado-wrap" class="btn-resultado-wrap hidden">
+            <button id="btn-guardar" class="btn-guardar">
+              ✅ Guardar Ganador
+            </button>
+            <button id="btn-agua" class="btn-agua">
+              💧 Sorteo al Agua
+            </button>
+          </div>
+
+          <button id="btn-ver-ganadores" class="btn-ver-ganadores hidden">
+            🏆 Ver Ganadores
+          </button>
+        </div>
+
+        <!-- Estado: sorteo al agua animation -->
+        <div id="agua-overlay" class="agua-overlay hidden">
+          <div class="agua-text">💧 SORTEO AL AGUA 💧</div>
+        </div>
+
+      </main>
+
+      <!-- Tira inferior: ganadores -->
+      <div class="ganadores-panel">
+        <span class="ganadores-title">GANADORES</span>
+        <div id="ganadores-list" class="ganadores-list">
+          <p class="ganadores-empty">Aún no hay ganadores</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Confetti container -->
+    <div id="confetti-container" class="confetti-container"></div>
+  </div>
+
+  <!-- ─── PANTALLA 3: RESULTADOS ─── -->
+  <div id="screen-resultados" class="screen">
+    <div class="stars"></div>
+    <div class="resultados-container">
+      <div class="resultados-header">
+        <div class="trophy-icon">🏆</div>
+        <h1 class="resultados-title">GANADORES DEL SORTEO</h1>
+        <p id="resultados-sub" class="resultados-sub"></p>
+      </div>
+
+      <div class="resultados-card">
+        <table class="resultados-table" id="resultados-table">
+          <thead>
+            <tr>
+              <th>Premio</th>
+              <th>Rifa</th>
+              <th>Número</th>
+            </tr>
+          </thead>
+          <tbody id="resultados-tbody"></tbody>
+        </table>
+      </div>
+
+      <button id="btn-reiniciar" class="btn-primary btn-large">
+        🔄 Reiniciar Sorteo
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

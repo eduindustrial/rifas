@@ -1,0 +1,487 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0a0a1a;
+  --surface:   #12122a;
+  --surface2:  #1a1a3a;
+  --gold:      #ffd700;
+  --gold2:     #ffb300;
+  --purple:    #7c3aed;
+  --purple2:   #9d5ff8;
+  --green:     #22c55e;
+  --green2:    #16a34a;
+  --red:       #ef4444;
+  --red2:      #dc2626;
+  --text:      #e8e8ff;
+  --text-dim:  #8888bb;
+  --border:    rgba(255,215,0,0.25);
+  --glow-gold: 0 0 20px rgba(255,215,0,0.5);
+  --glow-purple: 0 0 20px rgba(124,58,237,0.6);
+  --glow-green: 0 0 20px rgba(34,197,94,0.6);
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── Screens ── */
+.screen { display: none; min-height: 100vh; position: relative; }
+.screen.active { display: flex; flex-direction: column; }
+
+/* ── Stars background ── */
+.stars {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 55%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 25%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 70%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 35%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 75%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 90%,  rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 90%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 55%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 95% 45%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 25%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 65%, rgba(255,255,255,0.6) 0%, transparent 100%);
+}
+
+/* ── Utility ── */
+.hidden { display: none !important; }
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  color: #0a0a00;
+  border: none; border-radius: 12px;
+  font-family: 'Orbitron', sans-serif; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+  letter-spacing: 0.05em;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--glow-gold); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-large  { font-size: 1rem;   padding: 14px 32px; }
+.btn-xlarge { font-size: 1.4rem; padding: 24px 64px; min-width: 340px; border-radius: 18px; }
+
+/* ─────────────────────────────────────────
+   PANTALLA 1 — CONFIGURACIÓN
+───────────────────────────────────────── */
+#screen-config {
+  align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 0%, #1a0a3a 0%, var(--bg) 70%);
+}
+
+.config-container {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 32px;
+  width: 100%; max-width: 480px; padding: 24px 16px;
+}
+
+.logo { text-align: center; }
+.logo-icon { font-size: 3.5rem; display: block; margin-bottom: 8px;
+  filter: drop-shadow(0 0 16px rgba(255,215,0,0.7)); }
+.logo-title {
+  font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900;
+  color: var(--gold); letter-spacing: 0.12em;
+  text-shadow: 0 0 30px rgba(255,215,0,0.5);
+}
+.logo-sub { color: var(--text-dim); margin-top: 6px; font-size: 0.9rem; }
+
+.config-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+.config-field { display: flex; flex-direction: column; gap: 6px; }
+.config-field label {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gold2);
+}
+.config-field small { font-size: 0.75rem; color: var(--text-dim); }
+
+.input-wrap {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 4px 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-wrap:focus-within {
+  border-color: var(--gold); box-shadow: var(--glow-gold);
+}
+.input-icon { font-size: 1.1rem; }
+.input-wrap input {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--text); font-size: 1.1rem; font-family: 'Orbitron', sans-serif;
+  padding: 10px 0; width: 100%;
+}
+.input-wrap input::placeholder { color: var(--text-dim); }
+.input-wrap input::-webkit-inner-spin-button,
+.input-wrap input::-webkit-outer-spin-button { opacity: 0.3; }
+
+.config-error {
+  background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4);
+  border-radius: 8px; padding: 10px 14px;
+  color: #fca5a5; font-size: 0.85rem; text-align: center;
+}
+
+/* ─────────────────────────────────────────
+   PANTALLA 2 — SORTEO
+───────────────────────────────────────── */
+#screen-sorteo {
+  background: radial-gradient(ellipse at 50% 0%, #1a0530 0%, var(--bg) 60%);
+}
+
+.sorteo-layout {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+.sorteo-header {
+  grid-area: header;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,10,26,0.7); backdrop-filter: blur(8px);
+}
+
+.premio-badge {
+  display: flex; align-items: baseline; gap: 10px;
+  font-family: 'Orbitron', sans-serif;
+}
+.premio-label { font-size: 0.75rem; color: var(--text-dim); letter-spacing: 0.15em; }
+.premio-num   { font-size: 2.5rem; font-weight: 900; color: var(--gold);
+  text-shadow: 0 0 20px rgba(255,215,0,0.7); line-height: 1; }
+.premio-de    { font-size: 0.9rem; color: var(--text-dim); }
+.premio-total { font-size: 1.3rem; font-weight: 700; color: var(--text-dim); }
+
+.progress-wrap {
+  width: min(400px, 80vw); height: 6px;
+  background: var(--surface2); border-radius: 3px; overflow: hidden;
+}
+.progress-bar {
+  height: 100%; width: 0%; background: linear-gradient(90deg, var(--purple), var(--gold));
+  border-radius: 3px; transition: width 0.5s ease;
+  box-shadow: 0 0 8px rgba(255,215,0,0.6);
+}
+
+/* Main */
+.sorteo-main {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px 16px; gap: 20px; position: relative;
+}
+
+/* Slot Machine — dos ruletas lado a lado */
+.slot-machine {
+  display: flex; flex-direction: row; align-items: center; gap: 0;
+  background: var(--surface);
+  border: 2px solid var(--gold);
+  border-radius: 24px;
+  padding: 28px 36px;
+  box-shadow: var(--glow-gold), 0 20px 60px rgba(0,0,0,0.6),
+              inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.reel-section {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.reel-label {
+  font-family: 'Orbitron', sans-serif; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.25em; color: var(--gold2);
+}
+
+.reel-outer {
+  position: relative; width: 240px;
+  background: #06061a;
+  border: 1px solid rgba(255,215,0,0.3);
+  border-radius: 12px; overflow: hidden;
+  box-shadow: inset 0 4px 20px rgba(0,0,0,0.8);
+}
+
+.reel-window {
+  height: 270px; overflow: hidden; position: relative;
+}
+
+.reel-strip {
+  display: flex; flex-direction: column;
+  will-change: transform;
+}
+
+.reel-item {
+  height: 90px; display: flex; align-items: center; justify-content: center;
+  font-family: 'Orbitron', sans-serif; font-weight: 900;
+  font-size: 3.2rem; color: var(--text-dim);
+  user-select: none; flex-shrink: 0;
+  transition: color 0.15s;
+}
+.reel-item.active {
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(255,215,0,0.9);
+  font-size: 4rem;
+}
+.reel-item.placeholder { color: rgba(255,255,255,0.15); font-size: 1.8rem; }
+
+.reel-shadow {
+  position: absolute; left: 0; right: 0; height: 90px; pointer-events: none; z-index: 2;
+}
+.reel-shadow.top    { top: 0;
+  background: linear-gradient(to bottom, #06061a 0%, transparent 100%); }
+.reel-shadow.bottom { bottom: 0;
+  background: linear-gradient(to top, #06061a 0%, transparent 100%); }
+
+/* Highlight bar en el número central */
+.reel-outer::before {
+  content: ''; position: absolute; top: 90px; left: 0; right: 0; height: 90px;
+  border-top: 1px solid rgba(255,215,0,0.4);
+  border-bottom: 1px solid rgba(255,215,0,0.4);
+  background: rgba(255,215,0,0.04);
+  pointer-events: none; z-index: 3;
+}
+
+/* Separador vertical entre las dos ruletas */
+.reel-divider {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 270px; padding: 0 24px;
+}
+.divider-line { width: 1px; flex: 1; background: var(--border); }
+.divider-dot  { width: 8px; height: 8px; flex-shrink: 0;
+  border-radius: 50%; background: var(--gold2); margin: 6px 0; }
+
+/* Resultado */
+.resultado-panel {
+  display: flex; align-items: center; gap: 16px;
+  background: rgba(255,215,0,0.08); border: 1px solid rgba(255,215,0,0.3);
+  border-radius: 14px; padding: 14px 28px;
+  animation: fadeInUp 0.4s ease;
+}
+.resultado-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.resultado-key  { font-size: 0.65rem; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; }
+.resultado-val  { font-family: 'Orbitron', sans-serif; font-size: 1.6rem; font-weight: 900; color: var(--gold); }
+.resultado-sep  { font-size: 1.5rem; color: var(--border); }
+
+/* Action area */
+.action-area {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+
+.btn-resultado-wrap {
+  display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+  animation: fadeInUp 0.3s ease;
+}
+
+.btn-guardar, .btn-agua {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: none; border-radius: 14px; cursor: pointer;
+  font-family: 'Orbitron', sans-serif; font-weight: 700;
+  font-size: 1rem; letter-spacing: 0.05em;
+  padding: 18px 36px; transition: all 0.2s;
+}
+.btn-guardar {
+  background: linear-gradient(135deg, var(--green2), var(--green));
+  color: #fff; box-shadow: 0 4px 16px rgba(34,197,94,0.3);
+}
+.btn-guardar:hover { transform: translateY(-2px); box-shadow: var(--glow-green); }
+
+.btn-agua {
+  background: linear-gradient(135deg, var(--red2), var(--red));
+  color: #fff; box-shadow: 0 4px 16px rgba(239,68,68,0.3);
+}
+.btn-agua:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(239,68,68,0.6); }
+
+/* Agua overlay */
+.agua-overlay {
+  position: absolute; inset: 0; z-index: 10;
+  background: rgba(10,10,26,0.85); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+.agua-text {
+  font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900;
+  color: var(--red); text-align: center;
+  text-shadow: 0 0 30px rgba(239,68,68,0.8);
+  animation: pulse 0.5s ease infinite alternate;
+}
+
+/* Tira inferior de ganadores */
+.ganadores-panel {
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex; flex-direction: row; align-items: center; gap: 14px;
+  background: rgba(10,10,26,0.6);
+  overflow-x: auto; min-height: 56px;
+}
+
+.ganadores-title {
+  font-family: 'Orbitron', sans-serif; font-size: 0.6rem;
+  letter-spacing: 0.2em; color: var(--gold2);
+  white-space: nowrap; flex-shrink: 0;
+}
+
+.ganadores-list {
+  display: flex; flex-direction: row; gap: 10px;
+  align-items: center; flex-wrap: wrap;
+}
+.ganadores-empty { color: var(--text-dim); font-size: 0.75rem; white-space: nowrap; }
+
+.ganador-item {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 12px;
+  display: flex; align-items: center; gap: 8px;
+  flex-shrink: 0;
+  animation: fadeInUp 0.3s ease;
+}
+.ganador-num  { font-family: 'Orbitron', sans-serif; font-size: 0.6rem;
+  color: var(--gold2); letter-spacing: 0.08em; white-space: nowrap; }
+.ganador-sep  { color: var(--border); font-size: 0.8rem; }
+.ganador-data { font-family: 'Orbitron', sans-serif; font-size: 0.8rem;
+  color: var(--text); white-space: nowrap; }
+
+.btn-ver-ganadores {
+  background: linear-gradient(135deg, var(--purple), var(--purple2));
+  color: #fff; border: none; border-radius: 12px;
+  font-family: 'Orbitron', sans-serif; font-weight: 700;
+  font-size: 0.9rem; letter-spacing: 0.08em;
+  padding: 14px 28px; cursor: pointer;
+  transition: all 0.2s; text-align: center;
+  box-shadow: var(--glow-purple);
+  animation: fadeInUp 0.3s ease;
+}
+.btn-ver-ganadores:hover { transform: translateY(-2px); }
+
+/* Spinning state glow */
+.slot-machine.spinning {
+  box-shadow: 0 0 40px rgba(124,58,237,0.6), var(--glow-gold), 0 20px 60px rgba(0,0,0,0.6),
+              inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.slot-machine.spinning .reel-outer {
+  border-color: rgba(157,95,248,0.5);
+}
+
+/* Confetti */
+.confetti-container {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 100; overflow: hidden;
+}
+.confetti-piece {
+  position: absolute; top: -10px;
+  width: 10px; height: 10px;
+  opacity: 0;
+  animation: confettiFall linear forwards;
+}
+
+/* ─────────────────────────────────────────
+   PANTALLA 3 — RESULTADOS
+───────────────────────────────────────── */
+#screen-resultados {
+  align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 0%, #0a2a1a 0%, var(--bg) 70%);
+}
+
+.resultados-container {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 36px;
+  width: 100%; max-width: 780px; padding: 40px 24px;
+}
+
+.resultados-header { text-align: center; }
+.trophy-icon { font-size: 5rem; display: block; margin-bottom: 14px;
+  filter: drop-shadow(0 0 20px rgba(255,215,0,0.8));
+  animation: trophyPulse 2s ease infinite; }
+.resultados-title {
+  font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 900;
+  color: var(--gold); letter-spacing: 0.1em;
+  text-shadow: 0 0 30px rgba(255,215,0,0.5);
+}
+.resultados-sub { color: var(--text-dim); margin-top: 8px; font-size: 1.05rem; }
+
+.resultados-card {
+  width: 100%;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: var(--glow-gold), 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.resultados-table { width: 100%; border-collapse: collapse; }
+.resultados-table th {
+  background: rgba(255,215,0,0.1);
+  padding: 18px 28px;
+  text-align: center;
+  font-family: 'Orbitron', sans-serif; font-size: 0.9rem;
+  letter-spacing: 0.15em; color: var(--gold2);
+  border-bottom: 1px solid var(--border);
+}
+.resultados-table td {
+  padding: 18px 28px; text-align: center;
+  font-family: 'Orbitron', sans-serif; font-size: 1.3rem; color: var(--text);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.resultados-table tr:last-child td { border-bottom: none; }
+.resultados-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+.resultados-table td:first-child { color: var(--gold2); font-size: 1.05rem; }
+.resultados-table td:nth-child(2) { font-size: 1.6rem; font-weight: 700; }
+.resultados-table td:nth-child(3) {
+  font-size: 1.6rem; font-weight: 700; color: var(--green);
+}
+
+/* ─────────────────────────────────────────
+   KEYFRAMES
+───────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse {
+  from { opacity: 0.7; transform: scale(0.97); }
+  to   { opacity: 1;   transform: scale(1.03); }
+}
+@keyframes trophyPulse {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50%       { transform: scale(1.08) rotate(3deg); }
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(0) rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 700px) {
+  /* En móvil, las ruletas se apilan verticalmente */
+  .slot-machine { flex-direction: column; padding: 20px 24px; }
+  .reel-divider { flex-direction: row; height: auto; padding: 10px 0; width: 100%; }
+  .divider-line { width: auto; height: 1px; flex: 1; }
+  .divider-dot  { margin: 0 6px; }
+  .reel-outer   { width: 200px; }
+  .reel-item    { height: 80px; font-size: 2.6rem; }
+  .reel-item.active { font-size: 3.2rem; }
+  .reel-window  { height: 240px; }
+  .reel-outer::before { top: 80px; height: 80px; }
+  .reel-shadow  { height: 80px; }
+  .btn-xlarge   { font-size: 1.1rem; padding: 20px 40px; min-width: 280px; }
+  .btn-guardar, .btn-agua { font-size: 0.9rem; padding: 16px 28px; }
+  .ganadores-panel { flex-wrap: wrap; }
+}
